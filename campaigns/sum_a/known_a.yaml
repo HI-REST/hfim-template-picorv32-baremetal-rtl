@@ -1,0 +1,24 @@
+# The four faults of the first standalone RTL check, replayed through HFIM.
+# The standalone run injected at cycle 300, 286 cycles after the loop's
+# first fetch (cycle 14); here the loop is first fetched at cycle 101, so
+# the same point of the loop is cycle 387. Expected: masked (s11, unused),
+# sdc (a0, the accumulator), timeout (t1, the loop bound), crash (the
+# fetch address, bit 31).
+#
+#   hfim run campaigns/sum_a/known_a.yaml
+
+include: sum_a.yaml
+
+campaign_name: sum-a-known-faults
+
+simulator_backend: rtl
+seed: 1
+num_injections: 4
+num_workers: 1
+target_types: [register]
+target_registers: [all]
+fault_model: single_bit_flip
+injection_mode: icount
+faultlist_csv: campaigns/sum_a/known_a.csv
+timeout: auto
+output_dir: results

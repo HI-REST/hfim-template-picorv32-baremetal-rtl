@@ -1,0 +1,9 @@
+# register.yaml on four workers: four testbench containers at a time. Every
+# run starts from reset, so the rows are the ones register.yaml gives.
+#
+#   hfim run campaigns/sum/register_w4.yaml
+
+include: register.yaml
+
+campaign_name: sum-register-rtl-w4
+num_workers: 4

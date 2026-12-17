@@ -1,0 +1,11 @@
+# What every campaign of sum_a shares: the program of the first standalone
+# RTL check inside HFIM's window, and its result.
+
+benchmark: sum_a
+arch: riscv32
+
+observable_outputs:
+  comparison: exact
+  variables:
+    - name: result
+      type: int32_t
