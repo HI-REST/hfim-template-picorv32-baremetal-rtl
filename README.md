@@ -1,0 +1,52 @@
+# hfim-template-picorv32-baremetal-rtl
+
+PicoRV32 (RV32I) bare metal on HFIM's RTL backend. The core is the Verilog
+design itself, verilated by [hfim-sim-rtl](https://github.com/HI-REST/hfim-sim-rtl),
+and each fault is one bit of one of its state elements (a flip-flop, or a word
+of the register file) at one clock cycle. See the
+[RTL backend](https://github.com/HI-REST/hfim/blob/main/docs/backends/rtl.md) page.
+
+## What you need
+
+- HFIM 1.18 or later, Docker, and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
+  multilib on `PATH` (Debian's `gcc-riscv64-unknown-elf` has it).
+- hfim-sdk 1.6 or later (it builds `--arch riscv32`).
+- The simulator package: `hfim sim install rtl` (or `hfim sim install rtl --path <hfim-sim-rtl checkout>`).
+
+## Run
+
+```sh
+hfim run campaigns/sum/register.yaml       # 200 flips while it sums 32 integers
+hfim run campaigns/sum_dmr/register.yaml   # the same sum computed twice and compared
+```
+
+Each takes about 75 s on one worker. `num_workers: 4` runs four testbench
+containers at a time with the same results.
+
+## Benchmarks
+
+| Benchmark | What it does | Classes it shows |
+|---|---|---|
+| `sum` | adds 32 integers (155) into `result` | masked, sdc, crash, timeout |
+| `sum_dmr` | the same sum twice; copies that disagree call `fim_exit(1)` | the four above and detected |
+
+Both mark their window with the hfim-sdk's `fim_init()` and `fim_exit()`. The
+golden of `sum` takes 851 cycles, `fim_init` is fetched at cycle 63.
+
+## The board
+
+`board.yaml` names `hfim-rtl-picorv32`: PicoRV32 at YosysHQ commit ef203c2
+with its default parameters, 128 KiB of RAM at 0x0 (where the core resets),
+and the exit device `fim_exit()` writes at 0x100000. `startup/riscv32/` sets
+the stack at the top of RAM, clears `.bss` and calls `main`.
+
+## Campaign settings that differ from QEMU
+
+- `target_registers` names the design's state elements: `all`, a register file
+  (`cpuregs`), or single elements (`reg_pc`, `cpuregs[10]`, `cpu_state`). The
+  list is the package's `targets.json`.
+- The instant (`instruction_count` in `injections.csv`) is a clock cycle from
+  the release of reset.
+- `hang_icount_factor` defaults to 10: a run past 10x the golden's cycles is `timeout`.
+- `stuck_at_0`/`stuck_at_1` need `fault_persistence: permanent`; the bit is held
+  from the cycle to the end of the run.

@@ -1,0 +1,11 @@
+# What every campaign of sum_dmr shares. The program computes the sum twice
+# and calls fim_exit(1) when the copies disagree: HFIM counts that run as
+# `detected`.
+
+benchmark: sum_dmr
+arch: riscv32
+
+observable_outputs:
+  comparison: exact
+  variables:
+    - name: result

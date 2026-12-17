@@ -1,0 +1,25 @@
+# 200 single-bit flips on the state elements of PicoRV32 while it sums 32
+# integers: every flip-flop and register-file word of the core, a bit drawn
+# uniformly over all their bits and a clock cycle uniformly over the
+# golden's window (fim_init to fim_exit).
+#
+#   hfim run campaigns/sum/register.yaml
+
+include: sum.yaml
+
+campaign_name: sum-register-rtl
+
+simulator_backend: rtl
+
+seed: 42
+num_injections: 200
+num_workers: 1
+
+target_types: [register]
+target_registers: [all]          # or names: [cpuregs, reg_pc, reg_next_pc, cpu_state]
+fault_model: single_bit_flip
+injection_mode: icount           # the instant is a clock cycle
+# hang_icount_factor: 10         # the default on RTL: 10x the golden's cycles
+
+timeout: auto
+output_dir: results

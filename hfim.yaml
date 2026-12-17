@@ -1,0 +1,25 @@
+# What this template is, and what it needs to run.
+# `hfim doctor` reads this and tells you what is missing.
+
+template: hfim-template-picorv32-baremetal-rtl
+version: 0.1.0
+description: >-
+  PicoRV32 (RV32I) bare metal on the RTL backend: the core's Verilog,
+  verilated by hfim-sim-rtl, with faults on its flip-flops and register file
+  at a clock cycle.
+
+# Pinned so a campaign forked from this template reproduces years later.
+core: ">=1.18,<2"
+simulator: hfim-sim-rtl@0.1.0
+sdk: "hfim-sdk>=1.6,<2"  # 1.6 builds --arch riscv32
+
+board: board.yaml
+
+# The bare-metal boot for this board: PicoRV32 resets to 0x0; 128 KiB of
+# RAM there; the exit device fim_exit() writes is at 0x100000.
+startup:
+  arch: riscv32
+  dir: startup/riscv32
+  start: startup/riscv32/start.S
+  linker: startup/riscv32/link.ld
+  build_target: qemu-bare

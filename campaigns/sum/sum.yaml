@@ -1,0 +1,10 @@
+# What every campaign of sum shares: the benchmark and what "correct"
+# means for it. register.yaml includes this file.
+
+benchmark: sum
+arch: riscv32
+
+observable_outputs:
+  comparison: exact
+  variables:
+    - name: result

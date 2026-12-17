@@ -1,0 +1,25 @@
+# hfim-rtl-picorv32: YosysHQ PicoRV32 at ef203c2 with its default parameters
+# (RV32I, 32 registers, no compressed ISA, no MUL/DIV, no IRQ), as
+# hfim-sim-rtl verilates it. A memory with one cycle of latency, as
+# picorv32's own testbench_ez.
+
+board:
+  name: hfim-rtl-picorv32
+  vendor: "YosysHQ (open source)"
+  architecture: riscv32
+  notes: "Size-optimised multi-cycle RV32I core; about 4 cycles per instruction."
+
+cpu:
+  cores: 1
+
+memory_map:
+  regions:
+    - name: "RAM"
+      start: "0x0"
+      size: "128kB"
+      type: "dram"
+    - name: "EXIT"
+      start: "0x100000"
+      size: "4"
+      type: "device"
+      device: "sifive_test"
