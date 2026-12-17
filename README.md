@@ -11,13 +11,14 @@ of the register file) at one clock cycle. See the
 - HFIM 1.18 or later, Docker, and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
   multilib on `PATH` (Debian's `gcc-riscv64-unknown-elf` has it).
 - hfim-sdk 1.6 or later (it builds `--arch riscv32`).
-- The simulator package: `hfim sim install rtl` (or `hfim sim install rtl --path <hfim-sim-rtl checkout>`).
+- The simulator package: `hfim sim install rtl --path <hfim-sim-rtl checkout>`.
 
 ## Run
 
 ```sh
 hfim run campaigns/sum/register.yaml       # 200 flips while it sums 32 integers
 hfim run campaigns/sum_dmr/register.yaml   # the same sum computed twice and compared
+hfim run campaigns/sum_a/known_a.yaml      # four known faults on the standalone check's program
 ```
 
 Each takes about 75 s on one worker. `num_workers: 4` runs four testbench
@@ -29,6 +30,7 @@ containers at a time with the same results.
 |---|---|---|
 | `sum` | adds 32 integers (155) into `result` | masked, sdc, crash, timeout |
 | `sum_dmr` | the same sum twice; copies that disagree call `fim_exit(1)` | the four above and detected |
+| `sum_a` | the assembly program of the first standalone check (a0 accumulator, t1 loop bound) | one known fault per class in `known_a.csv` |
 
 Both mark their window with the hfim-sdk's `fim_init()` and `fim_exit()`. The
 golden of `sum` takes 851 cycles, `fim_init` is fetched at cycle 63.
