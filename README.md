@@ -8,10 +8,12 @@ of the register file) at one clock cycle. See the
 
 ## What you need
 
-- HFIM 1.18 or later, Docker, and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
+- HFIM 1.19.3 or later, and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
   multilib on `PATH` (Debian's `gcc-riscv64-unknown-elf` has it).
 - hfim-sdk 1.6 or later (it builds `--arch riscv32`).
-- The simulator package: `hfim sim install rtl --path <hfim-sim-rtl checkout>`.
+- The simulator package hfim-sim-rtl 0.2.0: `hfim sim install rtl` (or `--path <hfim-sim-rtl
+  checkout>`). It builds the docker image, or with `HFIM_RUNTIME=native` (as on a
+  Server) Verilator and the testbench on the host, without root.
 
 ## Run
 
@@ -21,8 +23,9 @@ hfim run campaigns/sum_dmr/register.yaml   # the same sum computed twice and com
 hfim run campaigns/sum_a/known_a.yaml      # four known faults on the standalone check's program
 ```
 
-Each takes about 75 s on one worker. `num_workers: 4` runs four testbench
-containers at a time with the same results.
+Each takes about 75 s on one worker in the docker form. `num_workers: 4` runs
+four testbenches at a time with the same results. On a Server each injection is
+a job of its own, with the same results again.
 
 ## Benchmarks
 
