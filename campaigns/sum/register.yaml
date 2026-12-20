@@ -17,6 +17,7 @@ num_workers: 1
 
 target_types: [register]
 target_registers: [all]          # or names: [cpuregs, reg_pc, reg_next_pc, cpu_state]
+# include_pruned_targets: true   # also the dead and never-read targets (the 1.19 draw)
 fault_model: single_bit_flip
 injection_mode: icount           # the instant is a clock cycle
 # hang_icount_factor: 10         # the default on RTL: 10x the golden's cycles

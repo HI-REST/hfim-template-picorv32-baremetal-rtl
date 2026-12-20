@@ -2,15 +2,15 @@
 # `hfim doctor` reads this and tells you what is missing.
 
 template: hfim-template-picorv32-baremetal-rtl
-version: 0.2.0
+version: 0.3.0
 description: >-
   PicoRV32 (RV32I) bare metal on the RTL backend: the core's Verilog,
   verilated by hfim-sim-rtl, with faults on its flip-flops and register file
   at a clock cycle.
 
 # Pinned so a campaign forked from this template reproduces years later.
-core: ">=1.19.3,<2"  # 1.19.3 runs one injection per Server job
-simulator: hfim-sim-rtl@0.2.0  # docker and native forms
+core: ">=1.20.0,<2"  # 1.20.0: one testbench per worker, pruned targets
+simulator: hfim-sim-rtl@0.3.0  # docker and native forms, batch mode
 sdk: "hfim-sdk>=1.6,<2"  # 1.6 builds --arch riscv32
 
 board: board.yaml

@@ -8,10 +8,10 @@ of the register file) at one clock cycle. See the
 
 ## What you need
 
-- HFIM 1.19.3 or later, and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
+- HFIM 1.20.0 or later, and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
   multilib on `PATH` (Debian's `gcc-riscv64-unknown-elf` has it).
 - hfim-sdk 1.6 or later (it builds `--arch riscv32`).
-- The simulator package hfim-sim-rtl 0.2.0: `hfim sim install rtl` (or `--path <hfim-sim-rtl
+- The simulator package hfim-sim-rtl 0.3.0: `hfim sim install rtl` (or `--path <hfim-sim-rtl
   checkout>`). It builds the docker image, or with `HFIM_RUNTIME=native` (as on a
   Server) Verilator and the testbench on the host, without root.
 
@@ -23,9 +23,10 @@ hfim run campaigns/sum_dmr/register.yaml   # the same sum computed twice and com
 hfim run campaigns/sum_a/known_a.yaml      # four known faults on the standalone check's program
 ```
 
-Each takes about 75 s on one worker in the docker form. `num_workers: 4` runs
-four testbenches at a time with the same results. On a Server each injection is
-a job of its own, with the same results again.
+Each takes a few seconds on one worker: one testbench runs fault after fault,
+in one container in the docker form. `num_workers: 4` runs four testbenches at
+a time with the same results. On a Server each injection is a job of its own,
+with the same results again.
 
 ## Benchmarks
 
@@ -50,6 +51,10 @@ the stack at the top of RAM, clears `.bss` and calls `main`.
 - `target_registers` names the design's state elements: `all`, a register file
   (`cpuregs`), or single elements (`reg_pc`, `cpuregs[10]`, `cpu_state`). The
   list is the package's `targets.json`.
+- A seeded draw leaves out the targets that cannot change the outcome: the ones
+  the design's parameters make dead (IRQ, PCPI, timer), and the register words
+  and counters the golden never reads. `include_pruned_targets: true` draws
+  from all of them, as hfim 1.19 did.
 - The instant (`instruction_count` in `injections.csv`) is a clock cycle from
   the release of reset.
 - `hang_icount_factor` defaults to 10: a run past 10x the golden's cycles is `timeout`.
