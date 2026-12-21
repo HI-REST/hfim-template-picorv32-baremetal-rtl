@@ -1,5 +1,5 @@
 # What every campaign of sum shares: the benchmark and what "correct"
-# means for it. register.yaml includes this file.
+# means for it. Every campaign of sum includes this file.
 
 benchmark: sum
 arch: riscv32
