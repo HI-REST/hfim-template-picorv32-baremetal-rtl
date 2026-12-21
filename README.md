@@ -8,10 +8,10 @@ of the register file) at one clock cycle. See the
 
 ## What you need
 
-- HFIM 1.20.0 or later, and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
+- HFIM 1.21.0 or later, and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
   multilib on `PATH` (Debian's `gcc-riscv64-unknown-elf` has it).
 - hfim-sdk 1.6 or later (it builds `--arch riscv32`).
-- The simulator package hfim-sim-rtl 0.3.0: `hfim sim install rtl` (or `--path <hfim-sim-rtl
+- The simulator package hfim-sim-rtl 0.4.0: `hfim sim install rtl` (or `--path <hfim-sim-rtl
   checkout>`). It builds the docker image, or with `HFIM_RUNTIME=native` (as on a
   Server) Verilator and the testbench on the host, without root.
 
@@ -58,5 +58,10 @@ the stack at the top of RAM, clears `.bss` and calls `main`.
 - The instant (`instruction_count` in `injections.csv`) is a clock cycle from
   the release of reset.
 - `hang_icount_factor` defaults to 10: a run past 10x the golden's cycles is `timeout`.
+- `rtl_checkpoints` (default `true`): the golden also takes checkpoints of the
+  whole state, each row starts from the last one before its cycle, and a bit
+  flip whose state is the golden's again at a later checkpoint stops there. The
+  rows are the ones a run from reset to the end gives; `rtl_checkpoints: false`
+  runs every row from reset.
 - `stuck_at_0`/`stuck_at_1` need `fault_persistence: permanent`; the bit is held
   from the cycle to the end of the run.
