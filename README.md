@@ -13,9 +13,11 @@ or of a word of the RAM (`fault: memory`) at one clock cycle. See the
   multilib on `PATH` (Debian's `gcc-riscv64-unknown-elf` has it).
 - hfim-sdk 1.6 or later (it builds `--arch riscv32`).
 - The simulator package hfim-sim-rtl 0.6.0 (memory faults, `cpuregs[N]` tagged
-  `xN`): `hfim sim install rtl` (or `--path <hfim-sim-rtl
-  checkout>`). It builds the docker image, or with `HFIM_RUNTIME=native` (as on a
-  Server) Verilator and the testbench on the host, without root.
+  `xN`): `hfim setup` in this repository (or `hfim sim install rtl@0.6.0`)
+  installs it. In the docker form it downloads the release's prebuilt image;
+  with `HFIM_RUNTIME=native` (as on a Server) it builds Verilator and the
+  testbenches on the host, without root. `hfim sim install --path <checkout>`
+  builds a checkout of your own instead.
 
 ## Run
 
