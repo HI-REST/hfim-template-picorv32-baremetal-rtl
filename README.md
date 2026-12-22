@@ -28,7 +28,9 @@ hfim run campaigns/sum_dmr/register.yaml   # the same sum computed twice and com
 hfim run campaigns/sum_a/known_a.yaml      # four known faults on the standalone check's program
 ```
 
-Each takes a few seconds on one worker: one testbench runs fault after fault,
+Each takes a few seconds on one worker (`register.yaml`: 3.0 s native and 5.8 s
+docker, 200 injections, build and golden included, local, hfim-sim-rtl 0.7.0):
+one testbench runs fault after fault,
 in one container in the docker form. `num_workers: 4` runs four testbenches at
 a time with the same results. On a Server each injection is a job of its own,
 with the same results again.
@@ -41,7 +43,7 @@ with the same results again.
 | `sum_dmr` | the same sum twice; copies that disagree call `fim_exit(1)` | the four above and detected |
 | `sum_a` | the assembly program of the first standalone check (a0 accumulator, t1 loop bound) | one known fault per class in `known_a.csv` |
 
-Both mark their window with the hfim-sdk's `fim_init()` and `fim_exit()`. The
+Each marks its window with the hfim-sdk's `fim_init()` and `fim_exit()`. The
 golden of `sum` takes 851 cycles, `fim_init` is fetched at cycle 63.
 
 ## The board
