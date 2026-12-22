@@ -2,7 +2,7 @@
 # `hfim doctor` reads this and tells you what is missing.
 
 template: hfim-template-picorv32-baremetal-rtl
-version: 0.4.0
+version: 0.4.1
 description: >-
   PicoRV32 (RV32I) bare metal on the RTL backend: the core's Verilog,
   verilated by hfim-sim-rtl, with faults on its flip-flops and register file

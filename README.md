@@ -55,8 +55,8 @@ the stack at the top of RAM, clears `.bss` and calls `main`.
   the design's parameters make dead (IRQ, PCPI, timer), and the register words
   and counters the golden never reads. `include_pruned_targets: true` draws
   from all of them, as hfim 1.19 did.
-- The instant (`instruction_count` in `injections.csv`) is a clock cycle from
-  the release of reset.
+- The instant (`instruction_count`, and `cycle` from HFIM 1.22.0, in
+  `injections.csv`) is a clock cycle from the release of reset.
 - `hang_icount_factor` defaults to 10: a run past 10x the golden's cycles is `timeout`.
 - `rtl_checkpoints` (default `true`): the golden also takes checkpoints of the
   whole state, each row starts from the last one before its cycle, and a bit
@@ -64,4 +64,8 @@ the stack at the top of RAM, clears `.bss` and calls `main`.
   rows are the ones a run from reset to the end gives; `rtl_checkpoints: false`
   runs every row from reset.
 - `stuck_at_0`/`stuck_at_1` need `fault_persistence: permanent`; the bit is held
-  from the cycle to the end of the run.
+  from the start of the window (the first fetch of `fim_init`) to the end of
+  the run, and the draw picks only the bit (HFIM 1.22.0; 1.21 drew a cycle).
+- `results.txt` gives each outcome's interval (Wilson, 95%), and the rates
+  over every chosen bit when the draw pruned some. `sampling:` (the adaptive
+  stop) is refused on RTL.
