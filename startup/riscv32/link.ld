@@ -2,7 +2,9 @@
 /* SPDX-License-Identifier: MIT */
 
 /* hfim-rtl-picorv32: 128 KiB of RAM at 0x0, where PicoRV32 resets. The
- * stack grows down from the top of RAM. Every section lies in RAM. */
+ * stack grows down from the top of RAM; its 16 KiB reservation is
+ * __stack_bottom to __stack_top (section: .stack, .stack-live). Every
+ * section lies in RAM. */
 OUTPUT_ARCH(riscv)
 ENTRY(_start)
 MEMORY { RAM (rwx) : ORIGIN = 0x00000000, LENGTH = 128K }
@@ -17,5 +19,6 @@ SECTIONS {
     __bss_end = .;
   } > RAM
   __stack_top = ORIGIN(RAM) + LENGTH(RAM);
+  __stack_bottom = __stack_top - 0x4000;
   /DISCARD/ : { *(.comment) *(.riscv.attributes) *(.note*) }
 }

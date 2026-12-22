@@ -1,0 +1,26 @@
+# 200 single-bit flips in .bss of sum (the 4-byte `result`) in the
+# testbench's RAM: fault: memory as on QEMU, the window from the ELF, a bit
+# of the word and a clock cycle uniformly over the golden's window. A flip
+# before the store of the sum is overwritten (masked); one after it stays
+# in `result` to the end (sdc).
+#
+#   hfim run campaigns/sum/memory_bss.yaml
+
+include: sum.yaml
+
+campaign_name: sum-memory-bss-rtl
+
+simulator_backend: rtl
+
+seed: 42
+num_injections: 200
+num_workers: 1
+
+fault: memory
+section: .bss
+memory_access_size: 4            # the word `result`
+fault_model: single_bit_flip
+injection_mode: icount           # the instant is a clock cycle
+
+timeout: auto
+output_dir: results

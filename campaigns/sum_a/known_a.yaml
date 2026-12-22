@@ -15,8 +15,8 @@ simulator_backend: rtl
 seed: 1
 num_injections: 4
 num_workers: 1
-target_types: [register]
-target_registers: [all]
+fault: flop
+target_elements: [all]
 fault_model: single_bit_flip
 injection_mode: icount
 faultlist_csv: campaigns/sum_a/known_a.csv

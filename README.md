@@ -3,22 +3,27 @@
 PicoRV32 (RV32I) bare metal on HFIM's RTL backend. The core is the Verilog
 design itself, verilated by [hfim-sim-rtl](https://github.com/HI-REST/hfim-sim-rtl),
 and each fault is one bit of one of its state elements (a flip-flop, or a word
-of the register file) at one clock cycle. See the
+of the register file: `fault: flop`), of an integer register (`fault: register`)
+or of a word of the RAM (`fault: memory`) at one clock cycle. See the
 [RTL backend](https://github.com/HI-REST/hfim/blob/main/docs/backends/rtl.md) page.
 
 ## What you need
 
-- HFIM 1.21.0 or later, and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
+- HFIM 1.23.0 or later (the `flop`, `register` and `memory` families), and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
   multilib on `PATH` (Debian's `gcc-riscv64-unknown-elf` has it).
 - hfim-sdk 1.6 or later (it builds `--arch riscv32`).
-- The simulator package hfim-sim-rtl 0.4.0: `hfim sim install rtl` (or `--path <hfim-sim-rtl
+- The simulator package hfim-sim-rtl 0.6.0 (memory faults, `cpuregs[N]` tagged
+  `xN`): `hfim sim install rtl` (or `--path <hfim-sim-rtl
   checkout>`). It builds the docker image, or with `HFIM_RUNTIME=native` (as on a
   Server) Verilator and the testbench on the host, without root.
 
 ## Run
 
 ```sh
-hfim run campaigns/sum/register.yaml       # 200 flips while it sums 32 integers
+hfim run campaigns/sum/register.yaml       # 200 flips while it sums 32 integers (fault: flop)
+hfim run campaigns/sum/gpr.yaml            # 200 flips in x1..x31 (fault: register)
+hfim run campaigns/sum/memory_bss.yaml     # 200 flips in .bss, the word `result` (fault: memory)
+hfim run campaigns/sum/memory_stack.yaml   # 200 flips in the live stack (section: .stack-live)
 hfim run campaigns/sum_dmr/register.yaml   # the same sum computed twice and compared
 hfim run campaigns/sum_a/known_a.yaml      # four known faults on the standalone check's program
 ```
@@ -44,13 +49,22 @@ golden of `sum` takes 851 cycles, `fim_init` is fetched at cycle 63.
 `board.yaml` names `hfim-rtl-picorv32`: PicoRV32 at YosysHQ commit ef203c2
 with its default parameters, 128 KiB of RAM at 0x0 (where the core resets),
 and the exit device `fim_exit()` writes at 0x100000. `startup/riscv32/` sets
-the stack at the top of RAM, clears `.bss` and calls `main`.
+the stack at the top of RAM (a 16 KiB reservation, `__stack_bottom` to
+`__stack_top`), clears `.bss` and calls `main`.
 
 ## Campaign settings that differ from QEMU
 
-- `target_registers` names the design's state elements: `all`, a register file
-  (`cpuregs`), or single elements (`reg_pc`, `cpuregs[10]`, `cpu_state`). The
-  list is the package's `targets.json`.
+- `fault: flop` (RTL only) with `target_elements` names the design's state
+  elements: `all`, a register file (`cpuregs`), single elements (`reg_pc`,
+  `cpuregs[10]`, `cpu_state`) or path globs (`"cpuregs[*]"`). The list is the
+  package's `targets.json`. Up to HFIM 1.22 these campaigns were
+  `target_types: [register]` with `target_registers`; the draw is the same.
+- `fault: register` names `x1` to `x31` (or ABI names); the package tags
+  `cpuregs[N]` with `xN`, and the rows name `xN`, as QEMU's do.
+- `fault: memory` takes QEMU's window keys (`section`, `target_symbol`,
+  `memory_start`/`memory_end`, `memory_access_size`, `bit_width`) on the
+  testbench's RAM; PicoRV32 has no cache, so a read sees a fault from the
+  next cycle.
 - A seeded draw leaves out the targets that cannot change the outcome: the ones
   the design's parameters make dead (IRQ, PCPI, timer), and the register words
   and counters the golden never reads. `include_pruned_targets: true` draws

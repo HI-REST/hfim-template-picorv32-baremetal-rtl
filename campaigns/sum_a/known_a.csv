@@ -1,5 +1,5 @@
 injection_id,instruction_count,target_type,target_name,bit_position
-1,387,register,cpuregs[27],5
-2,387,register,cpuregs[10],4
-3,387,register,cpuregs[6],1
-4,387,register,reg_next_pc,31
+1,387,flop,cpuregs[27],5
+2,387,flop,cpuregs[10],4
+3,387,flop,cpuregs[6],1
+4,387,flop,reg_next_pc,31
