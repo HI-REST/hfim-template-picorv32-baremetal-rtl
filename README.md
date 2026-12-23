@@ -26,7 +26,7 @@ the hfim-sim-rtl and hfim-sdk versions its `hfim.yaml` pins:
 ```sh
 hfim init picorv32-baremetal-rtl       # copies the template, installs what it pins
 cd picorv32-baremetal-rtl
-hfim run campaigns/sum/register.yaml
+hfim run campaigns/sum/flop.yaml
 ```
 
 With `HFIM_RUNTIME=native` set, `hfim init` installs the native form.
@@ -37,15 +37,15 @@ hfim-sim-rtl instead: `hfim sim install --path <checkout>`.
 ## Run
 
 ```sh
-hfim run campaigns/sum/register.yaml       # 200 flips while it sums 32 integers (fault: flop)
+hfim run campaigns/sum/flop.yaml           # 200 flips while it sums 32 integers (fault: flop)
 hfim run campaigns/sum/gpr.yaml            # 200 flips in x1..x31 (fault: register)
 hfim run campaigns/sum/memory_bss.yaml     # 200 flips in .bss, the word `result` (fault: memory)
 hfim run campaigns/sum/memory_stack.yaml   # 200 flips in the live stack (section: .stack-live)
-hfim run campaigns/sum_dmr/register.yaml   # the same sum computed twice and compared
+hfim run campaigns/sum_dmr/flop.yaml       # the same sum computed twice and compared
 hfim run campaigns/sum_a/known_a.yaml      # four known faults on the standalone check's program
 ```
 
-Each takes a few seconds on one worker (`register.yaml`: 3.0 s native and 5.8 s
+Each takes a few seconds on one worker (`flop.yaml`: 3.0 s native and 5.8 s
 docker, 200 injections, build and golden included, local, hfim-sim-rtl 0.7.0):
 one testbench runs fault after fault,
 in one container in the docker form. `num_workers: 4` runs four testbenches at

@@ -1,13 +1,14 @@
 # 200 single-bit flips on the state elements of PicoRV32 (fault: flop) while
-# it sums 32 integers: every flip-flop and register-file word of the core, a
-# bit drawn uniformly over all their bits and a clock cycle uniformly over
-# the golden's window (fim_init to fim_exit).
+# it sums 32 integers twice and compares the copies: every flip-flop and register-file
+# word of the core, a bit drawn uniformly over all their bits and a clock
+# cycle uniformly over the golden's window (fim_init to fim_exit). Copies
+# that disagree end the run as `detected`.
 #
-#   hfim run campaigns/sum/register.yaml
+#   hfim run campaigns/sum_dmr/flop.yaml
 
-include: sum.yaml
+include: sum_dmr.yaml
 
-campaign_name: sum-register-rtl
+campaign_name: sum-dmr-flop-rtl
 
 simulator_backend: rtl
 

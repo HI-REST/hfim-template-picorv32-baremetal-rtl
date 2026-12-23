@@ -1,0 +1,9 @@
+# flop.yaml on four workers: four testbench containers at a time. Every
+# run starts from reset, so the rows are the ones flop.yaml gives.
+#
+#   hfim run campaigns/sum/flop_w4.yaml
+
+include: flop.yaml
+
+campaign_name: sum-flop-rtl-w4
+num_workers: 4
