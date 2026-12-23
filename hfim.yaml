@@ -2,15 +2,15 @@
 # `hfim doctor` reads this and tells you what is missing.
 
 template: hfim-template-picorv32-baremetal-rtl
-version: 0.5.1
+version: 0.6.0
 description: >-
   PicoRV32 (RV32I) bare metal on the RTL backend: the core's Verilog,
   verilated by hfim-sim-rtl, with faults on its flip-flops, register file
   and RAM at a clock cycle.
 
 # Pinned so a campaign forked from this template reproduces years later.
-core: ">=1.23.0,<2"  # 1.23.0: fault: flop, register (xN rows) and memory; 1.21.0: rows from checkpoints
-simulator: hfim-sim-rtl@0.6.0  # 0.6.0: memory faults, cpuregs[N] tagged xN; 0.4.0: checkpoints
+core: ">=1.25.0,<2"  # hfim-sim-rtl 0.8.0 needs 1.25.0; 1.23.0: fault: flop, register (xN rows) and memory
+simulator: hfim-sim-rtl@0.8.0  # the package the openC906 template pins; PicoRV32 rows equal to 0.6.0's
 sdk: "hfim-sdk>=1.6,<2"  # 1.6 builds --arch riscv32
 
 board: board.yaml

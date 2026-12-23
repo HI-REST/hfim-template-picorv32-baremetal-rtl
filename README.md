@@ -9,28 +9,47 @@ or of a word of the RAM (`fault: memory`) at one clock cycle. See the
 
 ## What you need
 
-- HFIM 1.23.0 or later (the `flop`, `register` and `memory` families), and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
+- HFIM 1.25.0 or later (hfim-sim-rtl 0.8.0 needs it; the `flop`, `register` and `memory` families), and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
   multilib on `PATH` (Debian's `gcc-riscv64-unknown-elf` has it).
 - hfim-sdk 1.6 or later (it builds `--arch riscv32`).
-- The simulator package hfim-sim-rtl 0.6.0 (memory faults, `cpuregs[N]` tagged
-  `xN`): `hfim setup` in this repository (or `hfim sim install rtl@0.6.0`)
-  installs it. In the docker form it downloads the release's prebuilt image;
-  with `HFIM_RUNTIME=native` (as on a Server) it builds Verilator and the
-  testbenches on the host, without root. `hfim sim install --path <checkout>`
-  builds a checkout of your own instead.
+- The simulator package hfim-sim-rtl 0.8.0, the one the openC906 template
+  pins, so one `hfim sim install rtl@0.8.0` (and a Server's `hfim server
+  update`) serves both. On PicoRV32 it gives the rows of 0.6.0 (memory
+  faults, `cpuregs[N]` tagged `xN`): the seven reference campaigns of
+  `sum`, 2,000 rows, equal in every column but the times (HFIM 1.25.2,
+  native). `hfim init` installs it ([Install](#install)). In the docker form
+  it downloads the release's prebuilt image; with `HFIM_RUNTIME=native` (as
+  on a Server) it builds Verilator and the testbenches on the host, without
+  root.
+
+## Install
+
+`hfim init` copies this template into a folder of its own and installs
+the hfim-sim-rtl and hfim-sdk versions its `hfim.yaml` pins:
+
+```sh
+hfim init picorv32-baremetal-rtl       # copies the template, installs what it pins
+cd picorv32-baremetal-rtl
+hfim run campaigns/sum/flop.yaml
+```
+
+With `HFIM_RUNTIME=native` set, `hfim init` installs the native form.
+`hfim setup` in the folder checks each pin and installs what is missing.
+For a changed testbench or design, a developer installs a checkout of
+hfim-sim-rtl instead: `hfim sim install --path <checkout>`.
 
 ## Run
 
 ```sh
-hfim run campaigns/sum/register.yaml       # 200 flips while it sums 32 integers (fault: flop)
+hfim run campaigns/sum/flop.yaml           # 200 flips while it sums 32 integers (fault: flop)
 hfim run campaigns/sum/gpr.yaml            # 200 flips in x1..x31 (fault: register)
 hfim run campaigns/sum/memory_bss.yaml     # 200 flips in .bss, the word `result` (fault: memory)
 hfim run campaigns/sum/memory_stack.yaml   # 200 flips in the live stack (section: .stack-live)
-hfim run campaigns/sum_dmr/register.yaml   # the same sum computed twice and compared
+hfim run campaigns/sum_dmr/flop.yaml       # the same sum computed twice and compared
 hfim run campaigns/sum_a/known_a.yaml      # four known faults on the standalone check's program
 ```
 
-Each takes a few seconds on one worker (`register.yaml`: 3.0 s native and 5.8 s
+Each takes a few seconds on one worker (`flop.yaml`: 3.0 s native and 5.8 s
 docker, 200 injections, build and golden included, local, hfim-sim-rtl 0.7.0):
 one testbench runs fault after fault,
 in one container in the docker form. `num_workers: 4` runs four testbenches at
