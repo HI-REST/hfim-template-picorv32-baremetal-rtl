@@ -9,11 +9,15 @@ or of a word of the RAM (`fault: memory`) at one clock cycle. See the
 
 ## What you need
 
-- HFIM 1.23.0 or later (the `flop`, `register` and `memory` families), and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
+- HFIM 1.25.0 or later (hfim-sim-rtl 0.8.0 needs it; the `flop`, `register` and `memory` families), and `riscv64-unknown-elf-gcc` with the `rv32i/ilp32`
   multilib on `PATH` (Debian's `gcc-riscv64-unknown-elf` has it).
 - hfim-sdk 1.6 or later (it builds `--arch riscv32`).
-- The simulator package hfim-sim-rtl 0.6.0 (memory faults, `cpuregs[N]` tagged
-  `xN`): `hfim init` installs it ([Install](#install)). In the docker form
+- The simulator package hfim-sim-rtl 0.8.0, the one the openC906 template
+  pins, so one `hfim sim install rtl@0.8.0` (and a Server's `hfim server
+  update`) serves both. On PicoRV32 it gives the rows of 0.6.0 (memory
+  faults, `cpuregs[N]` tagged `xN`): the seven reference campaigns of
+  `sum`, 2,000 rows, equal in every column but the times (HFIM 1.25.2,
+  native). `hfim init` installs it ([Install](#install)). In the docker form
   it downloads the release's prebuilt image; with `HFIM_RUNTIME=native` (as
   on a Server) it builds Verilator and the testbenches on the host, without
   root.
