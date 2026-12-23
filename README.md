@@ -13,11 +13,26 @@ or of a word of the RAM (`fault: memory`) at one clock cycle. See the
   multilib on `PATH` (Debian's `gcc-riscv64-unknown-elf` has it).
 - hfim-sdk 1.6 or later (it builds `--arch riscv32`).
 - The simulator package hfim-sim-rtl 0.6.0 (memory faults, `cpuregs[N]` tagged
-  `xN`): `hfim setup` in this repository (or `hfim sim install rtl@0.6.0`)
-  installs it. In the docker form it downloads the release's prebuilt image;
-  with `HFIM_RUNTIME=native` (as on a Server) it builds Verilator and the
-  testbenches on the host, without root. `hfim sim install --path <checkout>`
-  builds a checkout of your own instead.
+  `xN`): `hfim init` installs it ([Install](#install)). In the docker form
+  it downloads the release's prebuilt image; with `HFIM_RUNTIME=native` (as
+  on a Server) it builds Verilator and the testbenches on the host, without
+  root.
+
+## Install
+
+`hfim init` copies this template into a folder of its own and installs
+the hfim-sim-rtl and hfim-sdk versions its `hfim.yaml` pins:
+
+```sh
+hfim init picorv32-baremetal-rtl       # copies the template, installs what it pins
+cd picorv32-baremetal-rtl
+hfim run campaigns/sum/register.yaml
+```
+
+With `HFIM_RUNTIME=native` set, `hfim init` installs the native form.
+`hfim setup` in the folder checks each pin and installs what is missing.
+For a changed testbench or design, a developer installs a checkout of
+hfim-sim-rtl instead: `hfim sim install --path <checkout>`.
 
 ## Run
 
